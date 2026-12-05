@@ -6,114 +6,167 @@
 <title>Sum practice</title>
 <style>
   :root{
-    --paper:#fbfaf6; --ink:#242322; --soft:#6f6a63; --rule:#ddd8ce; --pen:#1f5f8b; --good:#2f6b3a; --bad:#a33a2c;
+    --cream:#fff6e5; --paper:#fffdf8; --ink:#2f2a26; --soft:#7d7267;
+    --sun:#ffc94a; --sky:#5cb8e6; --grass:#7ac74f; --tomato:#f2685a; --grape:#8e6bd6;
+    --wobble:255px 14px 225px 16px/16px 225px 14px 255px;
+    --wobble2:18px 240px 20px 235px/235px 18px 240px 20px;
   }
   *{box-sizing:border-box}
   body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:0;background:var(--cream);color:var(--ink);
+    font:17px/1.6 ui-rounded,"Trebuchet MS",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background-image:radial-gradient(circle at 12% 8%,#ffe9b8 0 12px,transparent 13px),
+                     radial-gradient(circle at 88% 4%,#ffd9d3 0 9px,transparent 10px),
+                     radial-gradient(circle at 92% 92%,#d9f0c6 0 14px,transparent 15px);
+    background-repeat:no-repeat;
   }
-  .page{max-width:620px;margin:0 auto;padding:44px 22px 80px}
-  h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:400;margin:0 0 6px;letter-spacing:-.01em}
-  .sub{color:var(--soft);margin:0 0 26px;font-size:15px}
-  .rule{border:0;border-top:1px solid var(--rule);margin:26px 0}
-  .modes{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px}
+  .page{max-width:640px;margin:0 auto;padding:34px 20px 70px}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  h1{font-size:38px;line-height:1.05;margin:0 0 4px;letter-spacing:-.01em}
+  h1 .u{display:inline-block;position:relative}
+  h1 .u svg{position:absolute;left:0;bottom:-10px;width:100%;height:12px}
+  .sub{color:var(--soft);margin:14px 0 22px;max-width:430px}
+  .sun{flex:0 0 78px;margin-top:2px}
+  .modes{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
   .modes button{
-    font:inherit;font-size:15px;background:none;border:0;padding:2px 0;cursor:pointer;
-    color:var(--soft);border-bottom:2px solid transparent;
+    font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:9px 18px;
+    background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:var(--wobble2);
+    box-shadow:3px 3px 0 var(--ink);transition:transform .08s ease;
   }
-  .modes button.on{color:var(--ink);border-bottom-color:var(--ink)}
-  .card{padding:34px 0 8px}
-  .q{font-family:Georgia,"Times New Roman",serif;font-size:46px;line-height:1.2;margin:0 0 22px}
-  .q small{font-size:22px;color:var(--soft);margin-left:10px}
+  .modes button:hover{transform:translate(-1px,-1px)}
+  .modes button[data-on="1"]{background:var(--sun)}
+  .modes button:nth-child(2)[data-on="1"]{background:var(--tomato);color:#fff}
+  .modes button:nth-child(3)[data-on="1"]{background:var(--grass)}
+  .board{
+    background:var(--paper);border:3px solid var(--ink);border-radius:var(--wobble);
+    padding:30px 26px 24px;transform:rotate(-.35deg);box-shadow:6px 7px 0 rgba(47,42,38,.16);
+  }
+  .q{font-size:58px;line-height:1.1;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
+  .q .n{color:var(--ink)}
+  .q .op{color:var(--tomato)}
+  .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   input[type=number]{
-    font:inherit;font-size:26px;width:130px;padding:6px 10px;background:#fff;
-    border:1px solid var(--rule);border-radius:3px;color:var(--ink);
+    font:inherit;font-size:30px;font-weight:800;width:140px;padding:8px 12px;text-align:center;
+    background:#fff;border:3px solid var(--ink);border-radius:14px;color:var(--ink);
   }
-  input[type=number]:focus{outline:2px solid #cfd8de;outline-offset:1px}
-  .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  input[type=number]:focus{outline:3px solid var(--sky);outline-offset:2px}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   button.go{
-    font:inherit;font-size:15px;padding:9px 18px;border:1px solid var(--ink);border-radius:3px;
-    background:var(--ink);color:var(--paper);cursor:pointer;
+    font:inherit;font-weight:800;font-size:17px;padding:11px 22px;cursor:pointer;
+    border:3px solid var(--ink);border-radius:16px;background:var(--sky);color:#0d2b38;
+    box-shadow:4px 4px 0 var(--ink);transition:transform .08s ease;
   }
-  button.go:hover{background:#000}
-  button.ghost{background:none;color:var(--ink);border-color:var(--rule)}
-  .msg{min-height:26px;margin-top:16px;font-size:15px}
-  .msg.ok{color:var(--good)}
-  .msg.no{color:var(--bad)}
-  .score{display:flex;gap:26px;margin-top:30px;font-size:14px;color:var(--soft)}
-  .score b{color:var(--ink);font-weight:600}
-  footer{margin-top:40px;font-size:13.5px;color:var(--soft);border-top:1px solid var(--rule);padding-top:16px}
-  footer a{color:var(--pen);text-decoration:none}
-  .hidden{display:none}
+  button.go:hover{transform:translate(-1px,-1px)}
+  button.go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  button.ghost{background:var(--paper)}
+  .msg{min-height:30px;margin:16px 0 0;font-weight:700;font-size:17px}
+  .msg.ok{color:#2f7a34}
+  .msg.no{color:#b8452f}
+  .stars{display:flex;gap:6px;margin-top:6px;height:26px}
+  .stars svg{width:24px;height:24px;transform:scale(.2);opacity:0;transition:transform .18s ease,opacity .18s ease}
+  .stars svg.pop{transform:scale(1);opacity:1}
+  .score{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .pill{
+    font-size:14px;font-weight:700;background:var(--paper);border:2.5px solid var(--ink);
+    border-radius:999px;padding:5px 14px;
+  }
+  .pill b{font-weight:800}
+  footer{margin-top:34px;font-size:14.5px;color:var(--soft)}
+  footer a{color:#1b6f92}
+  @media(max-width:520px){
+    h1{font-size:30px}.q{font-size:44px}.sun{flex-basis:58px}
+    .board{padding:24px 18px 18px}
+  }
 </style>
 </head>
 <body>
 <div class="page">
-  <h1>Sum practice</h1>
-  <p class="sub">A small practice page for quick addition and subtraction. Type the answer, press Enter, and it tells you straight away if it is right.</p>
+  <header>
+    <div>
+      <h1><span class="u">Sum practice<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C40 3, 70 10, 105 6 S170 2, 238 7" fill="none" stroke="#ffc94a" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+      <p class="sub">Pick a game, type your answer and press Enter. I will tell you if you got it. No timer, no points to lose, just sums.</p>
+    </div>
+    <svg class="sun" viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="17" fill="#ffc94a" stroke="#2f2a26" stroke-width="3"/>
+      <g stroke="#2f2a26" stroke-width="3" stroke-linecap="round">
+        <line x1="40" y1="10" x2="40" y2="18"/><line x1="40" y1="62" x2="40" y2="70"/>
+        <line x1="10" y1="40" x2="18" y2="40"/><line x1="62" y1="40" x2="70" y2="40"/>
+        <line x1="19" y1="19" x2="25" y2="25"/><line x1="55" y1="55" x2="61" y2="61"/>
+        <line x1="61" y1="19" x2="55" y2="25"/><line x1="25" y1="55" x2="19" y2="61"/>
+      </g>
+      <circle cx="34" cy="37" r="2.2" fill="#2f2a26"/><circle cx="46" cy="37" r="2.2" fill="#2f2a26"/>
+      <path d="M33 45 q7 6 14 0" fill="none" stroke="#2f2a26" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </header>
 
   <div class="modes" id="modes">
-    <button data-mode="add" class="on">Adding</button>
+    <button data-mode="add" data-on="1">Adding</button>
     <button data-mode="sub">Taking away</button>
-    <button data-mode="mixed">Mixed</button>
+    <button data-mode="mixed">Mix them up</button>
   </div>
-  <hr class="rule">
 
-  <div class="card">
-    <p class="q"><span id="a">7</span> <span id="op">+</span> <span id="b">5</span> = <small id="hint"></small></p>
+  <div class="board">
+    <p class="q"><span class="n" id="a">7</span> <span class="op" id="op">+</span> <span class="n" id="b">5</span> <span class="op">=</span></p>
     <div class="row">
       <input type="number" id="answer" inputmode="numeric" autocomplete="off" placeholder="?">
       <button class="go" id="check">Check</button>
-      <button class="ghost go" id="skip">Next</button>
+      <button class="go ghost" id="skip">Next one</button>
     </div>
     <p class="msg" id="msg"></p>
-    <div class="score">
-      <span>Right: <b id="right">0</b></span>
-      <span>Tries: <b id="tries">0</b></span>
-      <span>Best run: <b id="best">0</b></span>
-    </div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <div class="score">
+    <span class="pill">Right: <b id="right">0</b></span>
+    <span class="pill">Tries: <b id="tries">0</b></span>
+    <span class="pill">Best run: <b id="best">0</b></span>
   </div>
 
   <footer>
     Built by <a href="https://github.com/kerolosmichelle">Kerolos Michelle</a> while learning JavaScript.
-    No timer, no points, no noise: just sums.
+    It is one small page, made to be used on a phone on the sofa.
   </footer>
 </div>
 
 <script>
 (function () {
   var state = { mode: 'add', a: 0, b: 0, op: '+', answer: 0, right: 0, tries: 0, streak: 0, best: 0 };
-
   var el = {
-    a: document.getElementById('a'),
-    b: document.getElementById('b'),
-    op: document.getElementById('op'),
-    hint: document.getElementById('hint'),
-    input: document.getElementById('answer'),
-    msg: document.getElementById('msg'),
-    right: document.getElementById('right'),
-    tries: document.getElementById('tries'),
-    best: document.getElementById('best')
+    a: document.getElementById('a'), b: document.getElementById('b'), op: document.getElementById('op'),
+    input: document.getElementById('answer'), msg: document.getElementById('msg'),
+    right: document.getElementById('right'), tries: document.getElementById('tries'),
+    best: document.getElementById('best'), stars: document.getElementById('stars')
   };
 
   function rnd(n) { return Math.floor(Math.random() * n); }
 
+  function star() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z');
+    p.setAttribute('fill', '#ffc94a');
+    p.setAttribute('stroke', '#2f2a26');
+    p.setAttribute('stroke-width', '2');
+    p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+    return svg;
+  }
+
+  function addStar() {
+    var s = star();
+    el.stars.appendChild(s);
+    setTimeout(function () { s.classList.add('pop'); }, 20);
+    if (el.stars.children.length > 6) el.stars.removeChild(el.stars.firstChild);
+  }
+
   function newQuestion() {
     var op = state.mode === 'mixed' ? (rnd(2) ? '+' : '-') : (state.mode === 'add' ? '+' : '-');
     var a, b;
-    if (op === '+') {
-      a = 1 + rnd(20);
-      b = 1 + rnd(20);
-    } else {
-      a = 3 + rnd(20);
-      b = 1 + rnd(a - 1);
-    }
+    if (op === '+') { a = 1 + rnd(20); b = 1 + rnd(20); }
+    else { a = 3 + rnd(20); b = 1 + rnd(a - 1); }
     state.a = a; state.b = b; state.op = op; state.answer = op === '+' ? a + b : a - b;
-    el.a.textContent = a;
-    el.b.textContent = b;
-    el.op.textContent = op;
-    el.hint.textContent = '';
+    el.a.textContent = a; el.b.textContent = b; el.op.textContent = op;
     el.input.value = '';
     el.msg.textContent = '';
     el.msg.className = 'msg';
@@ -123,27 +176,25 @@
   function check() {
     var raw = el.input.value.trim();
     if (raw === '') { el.input.focus(); return; }
-    var given = Number(raw);
     state.tries++;
-    if (given === state.answer) {
-      state.right++;
-      state.streak++;
+    if (Number(raw) === state.answer) {
+      state.right++; state.streak++;
       if (state.streak > state.best) state.best = state.streak;
-      el.msg.textContent = 'Right. Next one.';
+      el.msg.textContent = ['Yes!', 'That is it.', 'Spot on.', 'Right again.'][rnd(4)];
       el.msg.className = 'msg ok';
-      renderScore();
-      setTimeout(newQuestion, 550);
+      addStar();
+      render();
+      setTimeout(newQuestion, 700);
     } else {
       state.streak = 0;
-      el.msg.textContent = 'Not quite. The answer is ' + state.answer + '.';
+      el.msg.textContent = 'Not this time. The answer is ' + state.answer + '.';
       el.msg.className = 'msg no';
-      el.hint.textContent = '(' + state.answer + ')';
-      renderScore();
-      setTimeout(newQuestion, 1400);
+      render();
+      setTimeout(newQuestion, 1500);
     }
   }
 
-  function renderScore() {
+  function render() {
     el.right.textContent = state.right;
     el.tries.textContent = state.tries;
     el.best.textContent = state.best;
@@ -154,13 +205,12 @@
   el.input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); check(); }
   });
-
   document.getElementById('modes').addEventListener('click', function (e) {
     var btn = e.target.closest('button');
     if (!btn) return;
     state.mode = btn.getAttribute('data-mode');
     [].forEach.call(this.querySelectorAll('button'), function (b) {
-      b.className = b === btn ? 'on' : '';
+      if (b === btn) b.setAttribute('data-on', '1'); else b.removeAttribute('data-on');
     });
     newQuestion();
   });
