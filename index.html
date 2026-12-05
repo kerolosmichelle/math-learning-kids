@@ -3,219 +3,305 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sum practice</title>
+<title>Math Magic Kingdom</title>
 <style>
   :root{
-    --cream:#fff6e5; --paper:#fffdf8; --ink:#2f2a26; --soft:#7d7267;
-    --sun:#ffc94a; --sky:#5cb8e6; --grass:#7ac74f; --tomato:#f2685a; --grape:#8e6bd6;
-    --wobble:255px 14px 225px 16px/16px 225px 14px 255px;
-    --wobble2:18px 240px 20px 235px/235px 18px 240px 20px;
+    --cream:#fff8e7; --paper:#fffdf7; --ink:#33302c; --soft:#7d7267;
+    --sun:#ffc93c; --sky:#57bde8; --grass:#79c94f; --tomato:#f4695b; --grape:#9b74e0; --pink:#ff9ec4;
+    --shadow:4px 5px 0 var(--ink);
+    --wob:22px 240px 24px 235px/235px 24px 240px 22px;
   }
   *{box-sizing:border-box}
+  html,body{margin:0}
   body{
-    margin:0;background:var(--cream);color:var(--ink);
-    font:17px/1.6 ui-rounded,"Trebuchet MS",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background-image:radial-gradient(circle at 12% 8%,#ffe9b8 0 12px,transparent 13px),
-                     radial-gradient(circle at 88% 4%,#ffd9d3 0 9px,transparent 10px),
-                     radial-gradient(circle at 92% 92%,#d9f0c6 0 14px,transparent 15px);
+    background:var(--cream); color:var(--ink); font-size:17px; line-height:1.55;
+    font-family:ui-rounded,"Trebuchet MS",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background-image:
+      radial-gradient(circle at 6% 12%,#ffe6a8 0 14px,transparent 15px),
+      radial-gradient(circle at 94% 8%,#ffd5dd 0 10px,transparent 11px),
+      radial-gradient(circle at 97% 70%,#d6f0c4 0 16px,transparent 17px),
+      radial-gradient(circle at 4% 88%,#cfe9f9 0 12px,transparent 13px);
     background-repeat:no-repeat;
   }
-  .page{max-width:640px;margin:0 auto;padding:34px 20px 70px}
-  header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
-  h1{font-size:38px;line-height:1.05;margin:0 0 4px;letter-spacing:-.01em}
-  h1 .u{display:inline-block;position:relative}
-  h1 .u svg{position:absolute;left:0;bottom:-10px;width:100%;height:12px}
-  .sub{color:var(--soft);margin:14px 0 22px;max-width:430px}
-  .sun{flex:0 0 78px;margin-top:2px}
-  .modes{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
-  .modes button{
-    font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:9px 18px;
-    background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:var(--wobble2);
-    box-shadow:3px 3px 0 var(--ink);transition:transform .08s ease;
-  }
-  .modes button:hover{transform:translate(-1px,-1px)}
-  .modes button[data-on="1"]{background:var(--sun)}
-  .modes button:nth-child(2)[data-on="1"]{background:var(--tomato);color:#fff}
-  .modes button:nth-child(3)[data-on="1"]{background:var(--grass)}
-  .board{
-    background:var(--paper);border:3px solid var(--ink);border-radius:var(--wobble);
-    padding:30px 26px 24px;transform:rotate(-.35deg);box-shadow:6px 7px 0 rgba(47,42,38,.16);
-  }
-  .q{font-size:58px;line-height:1.1;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
-  .q .n{color:var(--ink)}
-  .q .op{color:var(--tomato)}
-  .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  input[type=number]{
-    font:inherit;font-size:30px;font-weight:800;width:140px;padding:8px 12px;text-align:center;
-    background:#fff;border:3px solid var(--ink);border-radius:14px;color:var(--ink);
-  }
-  input[type=number]:focus{outline:3px solid var(--sky);outline-offset:2px}
-  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-  button.go{
-    font:inherit;font-weight:800;font-size:17px;padding:11px 22px;cursor:pointer;
-    border:3px solid var(--ink);border-radius:16px;background:var(--sky);color:#0d2b38;
-    box-shadow:4px 4px 0 var(--ink);transition:transform .08s ease;
-  }
-  button.go:hover{transform:translate(-1px,-1px)}
-  button.go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-  button.ghost{background:var(--paper)}
-  .msg{min-height:30px;margin:16px 0 0;font-weight:700;font-size:17px}
-  .msg.ok{color:#2f7a34}
-  .msg.no{color:#b8452f}
-  .stars{display:flex;gap:6px;margin-top:6px;height:26px}
-  .stars svg{width:24px;height:24px;transform:scale(.2);opacity:0;transition:transform .18s ease,opacity .18s ease}
-  .stars svg.pop{transform:scale(1);opacity:1}
-  .score{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-  .pill{
-    font-size:14px;font-weight:700;background:var(--paper);border:2.5px solid var(--ink);
-    border-radius:999px;padding:5px 14px;
-  }
-  .pill b{font-weight:800}
-  footer{margin-top:34px;font-size:14.5px;color:var(--soft)}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .logo{font-size:30px;font-weight:800;letter-spacing:-.01em;margin:0;line-height:1.05}
+  .logo span{color:var(--tomato)}
+  .spacer{flex:1}
+  .star-box{display:flex;align-items:center;gap:8px;background:var(--sun);border:3px solid var(--ink);
+    border-radius:999px;padding:6px 16px;font-weight:800;box-shadow:var(--shadow)}
+  .icon-btn{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);
+    font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+  .icon-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+  .tabs button{font:inherit;font-weight:800;font-size:15px;padding:9px 18px;cursor:pointer;
+    background:var(--paper);border:3px solid var(--ink);border-radius:var(--wob);box-shadow:var(--shadow)}
+  .tabs button[aria-selected="true"]{background:var(--sky)}
+  .tabs button:nth-child(2)[aria-selected="true"]{background:var(--sun)}
+  .tabs button:nth-child(3)[aria-selected="true"]{background:var(--pink)}
+  .tabs button:nth-child(4)[aria-selected="true"]{background:var(--grass)}
+  .card{background:var(--paper);border:3px solid var(--ink);border-radius:var(--wob);
+    box-shadow:7px 8px 0 rgba(51,48,44,.15);padding:24px 22px}
+  .card.tilt-l{transform:rotate(-.4deg)}
+  .card.tilt-r{transform:rotate(.35deg)}
+  h2{font-size:24px;margin:0 0 6px}
+  p{margin:8px 0}
+  .muted{color:var(--soft);font-size:15px}
+  .hidden{display:none}
+  .big-choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .choice{border:3px solid var(--ink);border-radius:20px;padding:18px;cursor:pointer;font-weight:800;
+    font-size:19px;text-align:left;box-shadow:var(--shadow);background:var(--sun)}
+  .choice.blue{background:var(--sky)}
+  .choice small{display:block;font-weight:600;font-size:14px;color:#3d3a36;margin-top:4px}
+  .choice:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .picker{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+  select{font:inherit;font-size:20px;font-weight:800;padding:6px 10px;border:3px solid var(--ink);
+    border-radius:14px;background:#fff;color:var(--ink)}
+  .dots{display:flex;gap:4px;flex-wrap:wrap;font-size:26px;line-height:1;margin:6px 0}
+  .sumline{font-size:40px;font-weight:800;margin:12px 0 4px}
+  .sumline em{font-style:normal;color:var(--tomato)}
+  .balloons{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .balloon{font-size:40px;cursor:pointer;transition:transform .12s ease;border:0;background:none;padding:0}
+  .balloon.pop{transform:scale(0) rotate(20deg);opacity:0}
+  .counts{display:flex;gap:14px;flex-wrap:wrap;font-weight:800}
+  .counts span{background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:4px 14px}
+  .quiz-q{font-size:44px;font-weight:800;margin:6px 0 18px}
+  .answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .answers button{font:inherit;font-size:26px;font-weight:800;padding:14px;cursor:pointer;
+    border:3px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:var(--shadow)}
+  .answers button.good{background:var(--grass);color:#12310c}
+  .answers button.bad{background:var(--tomato);color:#fff}
+  .feedback{font-weight:800;font-size:18px;min-height:26px;margin-top:12px}
+  .streak{margin-top:14px;font-weight:800}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .go{font:inherit;font-weight:800;font-size:17px;padding:10px 20px;cursor:pointer;border:3px solid var(--ink);
+    border-radius:16px;background:var(--grape);color:#fff;box-shadow:var(--shadow)}
+  .go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  footer{margin-top:26px;font-size:14px;color:var(--soft)}
   footer a{color:#1b6f92}
-  @media(max-width:520px){
-    h1{font-size:30px}.q{font-size:44px}.sun{flex-basis:58px}
-    .board{padding:24px 18px 18px}
+  @media(max-width:560px){
+    .logo{font-size:23px}.big-choices,.answers{grid-template-columns:1fr}
+    .sumline{font-size:32px}.quiz-q{font-size:36px}
   }
 </style>
 </head>
 <body>
-<div class="page">
+<div class="wrap">
   <header>
-    <div>
-      <h1><span class="u">Sum practice<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C40 3, 70 10, 105 6 S170 2, 238 7" fill="none" stroke="#ffc94a" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
-      <p class="sub">Pick a game, type your answer and press Enter. I will tell you if you got it. No timer, no points to lose, just sums.</p>
-    </div>
-    <svg class="sun" viewBox="0 0 80 80" aria-hidden="true">
-      <circle cx="40" cy="40" r="17" fill="#ffc94a" stroke="#2f2a26" stroke-width="3"/>
-      <g stroke="#2f2a26" stroke-width="3" stroke-linecap="round">
-        <line x1="40" y1="10" x2="40" y2="18"/><line x1="40" y1="62" x2="40" y2="70"/>
-        <line x1="10" y1="40" x2="18" y2="40"/><line x1="62" y1="40" x2="70" y2="40"/>
-        <line x1="19" y1="19" x2="25" y2="25"/><line x1="55" y1="55" x2="61" y2="61"/>
-        <line x1="61" y1="19" x2="55" y2="25"/><line x1="25" y1="55" x2="19" y2="61"/>
-      </g>
-      <circle cx="34" cy="37" r="2.2" fill="#2f2a26"/><circle cx="46" cy="37" r="2.2" fill="#2f2a26"/>
-      <path d="M33 45 q7 6 14 0" fill="none" stroke="#2f2a26" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
+    <h1 class="logo">Math <span>Magic</span> Kingdom</h1>
+    <div class="spacer"></div>
+    <div class="star-box" title="Stars you have won">⭐ <span id="starCount">0</span></div>
+    <button class="icon-btn" id="voiceBtn" title="Read the sum out loud">🔈</button>
   </header>
 
-  <div class="modes" id="modes">
-    <button data-mode="add" data-on="1">Adding</button>
-    <button data-mode="sub">Taking away</button>
-    <button data-mode="mixed">Mix them up</button>
+  <div class="tabs" id="tabs">
+    <button data-page="home" aria-selected="true">Home</button>
+    <button data-page="add" aria-selected="false">Adding</button>
+    <button data-page="sub" aria-selected="false">Taking away</button>
+    <button data-page="quiz" aria-selected="false">Quiz</button>
   </div>
 
-  <div class="board">
-    <p class="q"><span class="n" id="a">7</span> <span class="op" id="op">+</span> <span class="n" id="b">5</span> <span class="op">=</span></p>
-    <div class="row">
-      <input type="number" id="answer" inputmode="numeric" autocomplete="off" placeholder="?">
-      <button class="go" id="check">Check</button>
-      <button class="go ghost" id="skip">Next one</button>
+  <section id="page-home" class="card tilt-l">
+    <h2>Pick something to play</h2>
+    <p class="muted">I made this so sums feel like a game. Pick a card and start. Every right answer gives you a star.</p>
+    <div class="big-choices">
+      <button class="choice" data-goto="add">➕ Adding<small>Put two groups together and count them</small></button>
+      <button class="choice blue" data-goto="sub">🎈 Taking away<small>Pop the balloons and see what is left</small></button>
     </div>
-    <p class="msg" id="msg"></p>
-    <div class="stars" id="stars"></div>
-  </div>
+    <div class="row" style="margin-top:16px">
+      <button class="go" data-goto="quiz">Start the quiz</button>
+    </div>
+  </section>
 
-  <div class="score">
-    <span class="pill">Right: <b id="right">0</b></span>
-    <span class="pill">Tries: <b id="tries">0</b></span>
-    <span class="pill">Best run: <b id="best">0</b></span>
-  </div>
+  <section id="page-add" class="card tilt-r hidden">
+    <h2>Adding</h2>
+    <p class="muted">Choose two numbers and something to count with.</p>
+    <div class="picker">
+      <select id="addNum1"></select>
+      <span style="font-size:24px;font-weight:800">+</span>
+      <select id="addNum2"></select>
+      <select id="addEmoji">
+        <option value="🍎">🍎 apples</option>
+        <option value="⭐">⭐ stars</option>
+        <option value="🎈">🎈 balloons</option>
+        <option value="🐟">🐟 fish</option>
+        <option value="🍪">🍪 cookies</option>
+      </select>
+    </div>
+    <div class="dots" id="addDots1"></div>
+    <div class="dots" id="addDots2"></div>
+    <p class="sumline"><span id="addA">3</span> <em>+</em> <span id="addB">2</span> <em>=</em> <span id="addTotal">5</span></p>
+    <div class="row">
+      <button class="go" id="addSay">Say it out loud</button>
+      <button class="go" id="addStar" style="background:var(--sun);color:#33302c">That is right, give me a star</button>
+    </div>
+  </section>
+
+  <section id="page-sub" class="card tilt-l hidden">
+    <h2>Taking away</h2>
+    <p class="muted">Tap the balloons to pop them and watch the number go down.</p>
+    <div class="balloons" id="balloons"></div>
+    <div class="counts">
+      <span>Popped: <span id="popped">0</span></span>
+      <span>Left: <span id="left">5</span></span>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="go" id="subReset" style="background:var(--sky);color:#33302c">Fill them up again</button>
+      <button class="go" id="subSay" style="background:var(--pink);color:#33302c">Say it out loud</button>
+    </div>
+  </section>
+
+  <section id="page-quiz" class="card tilt-r hidden">
+    <h2>Quiz</h2>
+    <p class="muted">Four answers, one is right. No timer, take your time.</p>
+    <p class="quiz-q" id="quizQ">4 + 3 = ?</p>
+    <div class="answers" id="answers"></div>
+    <p class="feedback" id="feedback"></p>
+    <p class="streak">Streak: <span id="streak">0</span> &nbsp;·&nbsp; Right: <span id="quizRight">0</span> of <span id="quizTries">0</span></p>
+  </section>
 
   <footer>
     Built by <a href="https://github.com/kerolosmichelle">Kerolos Michelle</a> while learning JavaScript.
-    It is one small page, made to be used on a phone on the sofa.
+    One page, no downloads, works on a phone.
   </footer>
 </div>
 
 <script>
 (function () {
-  var state = { mode: 'add', a: 0, b: 0, op: '+', answer: 0, right: 0, tries: 0, streak: 0, best: 0 };
-  var el = {
-    a: document.getElementById('a'), b: document.getElementById('b'), op: document.getElementById('op'),
-    input: document.getElementById('answer'), msg: document.getElementById('msg'),
-    right: document.getElementById('right'), tries: document.getElementById('tries'),
-    best: document.getElementById('best'), stars: document.getElementById('stars')
-  };
+  var stars = 0;
+  var el = function (id) { return document.getElementById(id); };
 
-  function rnd(n) { return Math.floor(Math.random() * n); }
+  function showStars() { el('starCount').textContent = stars; }
+  function giveStar() { stars++; showStars(); }
 
-  function star() {
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z');
-    p.setAttribute('fill', '#ffc94a');
-    p.setAttribute('stroke', '#2f2a26');
-    p.setAttribute('stroke-width', '2');
-    p.setAttribute('stroke-linejoin', 'round');
-    svg.appendChild(p);
-    return svg;
+  var tabs = el('tabs');
+  function go(page) {
+    ['home', 'add', 'sub', 'quiz'].forEach(function (p) {
+      el('page-' + p).classList.toggle('hidden', p !== page);
+    });
+    [].forEach.call(tabs.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-page') === page ? 'true' : 'false');
+    });
+    if (page === 'quiz' && !el('answers').children.length) newQuiz();
   }
+  tabs.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) go(b.getAttribute('data-page'));
+  });
+  document.body.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-goto]');
+    if (b) go(b.getAttribute('data-goto'));
+  });
 
-  function addStar() {
-    var s = star();
-    el.stars.appendChild(s);
-    setTimeout(function () { s.classList.add('pop'); }, 20);
-    if (el.stars.children.length > 6) el.stars.removeChild(el.stars.firstChild);
-  }
-
-  function newQuestion() {
-    var op = state.mode === 'mixed' ? (rnd(2) ? '+' : '-') : (state.mode === 'add' ? '+' : '-');
-    var a, b;
-    if (op === '+') { a = 1 + rnd(20); b = 1 + rnd(20); }
-    else { a = 3 + rnd(20); b = 1 + rnd(a - 1); }
-    state.a = a; state.b = b; state.op = op; state.answer = op === '+' ? a + b : a - b;
-    el.a.textContent = a; el.b.textContent = b; el.op.textContent = op;
-    el.input.value = '';
-    el.msg.textContent = '';
-    el.msg.className = 'msg';
-    el.input.focus();
-  }
-
-  function check() {
-    var raw = el.input.value.trim();
-    if (raw === '') { el.input.focus(); return; }
-    state.tries++;
-    if (Number(raw) === state.answer) {
-      state.right++; state.streak++;
-      if (state.streak > state.best) state.best = state.streak;
-      el.msg.textContent = ['Yes!', 'That is it.', 'Spot on.', 'Right again.'][rnd(4)];
-      el.msg.className = 'msg ok';
-      addStar();
-      render();
-      setTimeout(newQuestion, 700);
-    } else {
-      state.streak = 0;
-      el.msg.textContent = 'Not this time. The answer is ' + state.answer + '.';
-      el.msg.className = 'msg no';
-      render();
-      setTimeout(newQuestion, 1500);
+  function fill(sel, max) {
+    for (var i = 1; i <= max; i++) {
+      var o = document.createElement('option');
+      o.value = i; o.textContent = i;
+      sel.appendChild(o);
     }
   }
+  fill(el('addNum1'), 10); fill(el('addNum2'), 10);
+  el('addNum1').value = 3; el('addNum2').value = 2;
 
-  function render() {
-    el.right.textContent = state.right;
-    el.tries.textContent = state.tries;
-    el.best.textContent = state.best;
+  function drawAdd() {
+    var a = +el('addNum1').value, b = +el('addNum2').value, face = el('addEmoji').value;
+    el('addA').textContent = a; el('addB').textContent = b; el('addTotal').textContent = a + b;
+    el('addDots1').textContent = face.repeat(a);
+    el('addDots2').textContent = face.repeat(b);
+  }
+  ['addNum1', 'addNum2', 'addEmoji'].forEach(function (id) {
+    el(id).addEventListener('change', drawAdd);
+  });
+  el('addSay').addEventListener('click', function () {
+    speak(el('addA').textContent + ' plus ' + el('addB').textContent + ' equals ' + el('addTotal').textContent);
+  });
+  el('addStar').addEventListener('click', giveStar);
+  drawAdd();
+
+  var total = 5;
+  function drawBalloons() {
+    var box = el('balloons');
+    box.innerHTML = '';
+    for (var i = 0; i < total; i++) {
+      var b = document.createElement('button');
+      b.className = 'balloon';
+      b.type = 'button';
+      b.textContent = '🎈';
+      b.addEventListener('click', function () {
+        if (this.classList.contains('pop')) return;
+        this.classList.add('pop');
+        var popped = box.querySelectorAll('.pop').length;
+        el('popped').textContent = popped;
+        el('left').textContent = total - popped;
+        if (popped === total) { giveStar(); speak('All gone!'); }
+      });
+      box.appendChild(b);
+    }
+    el('popped').textContent = 0; el('left').textContent = total;
+  }
+  el('subReset').addEventListener('click', drawBalloons);
+  el('subSay').addEventListener('click', function () {
+    speak(total + ' take away ' + el('popped').textContent + ' leaves ' + el('left').textContent);
+  });
+  drawBalloons();
+
+  var qRight = 0, qTries = 0, streak = 0, answer = 0;
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function newQuiz() {
+    var a = 2 + rnd(18), b = 2 + rnd(18);
+    var minus = rnd(2) === 1;
+    if (minus && b > a) { var t = a; a = b; b = t; }
+    answer = minus ? a - b : a + b;
+    el('quizQ').textContent = a + (minus ? ' − ' : ' + ') + b + ' = ?';
+    var opts = [answer];
+    while (opts.length < 4) {
+      var c = answer + (rnd(2) ? 1 : -1) * (1 + rnd(6));
+      if (c > -1 && opts.indexOf(c) === -1) opts.push(c);
+    }
+    opts.sort(function () { return Math.random() - 0.5; });
+    var box = el('answers');
+    box.innerHTML = '';
+    opts.forEach(function (v) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = v;
+      btn.addEventListener('click', function () { pick(btn, v); });
+      box.appendChild(btn);
+    });
+    el('feedback').textContent = '';
+  }
+  function pick(btn, v) {
+    qTries++;
+    if (v === answer) {
+      btn.classList.add('good');
+      streak++; qRight++; giveStar();
+      el('feedback').textContent = ['Yes!', 'You got it.', 'Brilliant.', 'Correct!'][rnd(4)];
+      setTimeout(newQuiz, 700);
+    } else {
+      btn.classList.add('bad');
+      streak = 0;
+      el('feedback').textContent = 'Almost. It was ' + answer + '.';
+      setTimeout(newQuiz, 1200);
+    }
+    el('streak').textContent = streak;
+    el('quizRight').textContent = qRight;
+    el('quizTries').textContent = qTries;
   }
 
-  document.getElementById('check').addEventListener('click', check);
-  document.getElementById('skip').addEventListener('click', newQuestion);
-  el.input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); check(); }
-  });
-  document.getElementById('modes').addEventListener('click', function (e) {
-    var btn = e.target.closest('button');
-    if (!btn) return;
-    state.mode = btn.getAttribute('data-mode');
-    [].forEach.call(this.querySelectorAll('button'), function (b) {
-      if (b === btn) b.setAttribute('data-on', '1'); else b.removeAttribute('data-on');
-    });
-    newQuestion();
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.9;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+  el('voiceBtn').addEventListener('click', function () {
+    var on = this.textContent === '🔈';
+    this.textContent = on ? '🔇' : '🔈';
+    if (!on && 'speechSynthesis' in window) window.speechSynthesis.cancel();
   });
 
-  newQuestion();
+  showStars();
 })();
 </script>
 </body>
